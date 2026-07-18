@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#07111f" />
+  <title>Load Rush — Neon Grid</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">LOAD RUSH ARCADE</p>
+        <h1>Neon Grid</h1>
+        <p class="subtitle">Light-cycle survival on the freight grid.</p>
+      </div>
+
+      <div class="header-actions">
+        <label>
+          Mode
+          <select id="modeSelect">
+            <option value="solo">Solo vs AI</option>
+            <option value="duo">Two players</option>
+          </select>
+        </label>
+        <label>
+          Speed
+          <select id="speedSelect">
+            <option value="110">Chill</option>
+            <option value="85" selected>Normal</option>
+            <option value="62">Fast</option>
+            <option value="45">Insane</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <section class="scorebar">
+      <article>
+        <span>Player 1</span>
+        <strong id="p1Score">0</strong>
+      </article>
+      <article>
+        <span id="p2Label">AI</span>
+        <strong id="p2Score">0</strong>
+      </article>
+      <article>
+        <span>Round</span>
+        <strong id="roundNumber">1</strong>
+      </article>
+      <article>
+        <span>Best Survival</span>
+        <strong id="bestTime">0.0s</strong>
+      </article>
+    </section>
+
+    <section class="game-shell">
+      <div class="canvas-wrap">
+        <canvas id="gameCanvas" width="900" height="560" aria-label="Neon light-cycle game"></canvas>
+        <div id="overlay" class="overlay">
+          <div class="overlay-card">
+            <p class="eyebrow">READY</p>
+            <h2 id="overlayTitle">Neon Grid</h2>
+            <p id="overlayText">Player 1: arrow keys or WASD. Avoid every trail.</p>
+            <button id="startBtn">Start round</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidepanel">
+        <section>
+          <h2>Controls</h2>
+          <p><strong>Player 1</strong><br />Arrow keys or WASD</p>
+          <p id="p2Controls"><strong>AI opponent</strong><br />It tries to survive and cut you off.</p>
+        </section>
+
+        <section>
+          <h2>How it works</h2>
+          <p>Every cycle leaves a permanent trail. Hit a wall, your own trail, or the opponent’s trail and you lose.</p>
+        </section>
+
+        <section>
+          <h2>Quick settings</h2>
+          <label class="switch-row">
+            <input id="gridToggle" type="checkbox" checked />
+            <span>Show grid</span>
+          </label>
+          <label class="switch-row">
+            <input id="glowToggle" type="checkbox" checked />
+            <span>Neon glow</span>
+          </label>
+          <label class="switch-row">
+            <input id="soundToggle" type="checkbox" checked />
+            <span>Sound effects</span>
+          </label>
+        </section>
+
+        <button id="restartBtn" class="secondary">Restart round</button>
+        <button id="resetScoresBtn" class="secondary danger">Reset scores</button>
+      </aside>
+    </section>
+
+    <section class="mobile-controls" aria-label="Mobile controls">
+      <button data-dir="up">▲</button>
+      <button data-dir="left">◀</button>
+      <button data-dir="down">▼</button>
+      <button data-dir="right">▶</button>
+    </section>
+
+    <footer>
+      <span>Standalone GitHub Pages build</span>
+      <span>Neon Grid v1.0</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
