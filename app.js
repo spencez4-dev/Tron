@@ -8,7 +8,9 @@ const startBtn = document.getElementById("startBtn");
 const restartBtn = document.getElementById("restartBtn");
 const resetScoresBtn = document.getElementById("resetScoresBtn");
 const modeSelect = document.getElementById("modeSelect");
-const speedSelect = document.getElementById("speedSelect");
+const speedSelect=document.getElementById("speedSelect");
+const difficultySelect=document.getElementById("difficultySelect");
+window.aiDifficulty="dispatcher";
 const gridToggle = document.getElementById("gridToggle");
 const glowToggle = document.getElementById("glowToggle");
 const soundToggle = document.getElementById("soundToggle");
@@ -202,7 +204,7 @@ function updateAI() {
 
     return {
       ...d,
-      score: openness - chase * 0.035 + random
+      score: openness*(window.aiDifficulty=="god"?1.45:window.aiDifficulty=="manager"?1.2:window.aiDifficulty=="rookie"?0.8:1) - chase*(window.aiDifficulty=="god"?0.16:window.aiDifficulty=="manager"?0.09:window.aiDifficulty=="rookie"?0.01:0.035) + Math.random()*(window.aiDifficulty=="god"?2:window.aiDifficulty=="manager"?8:window.aiDifficulty=="rookie"?55:18)
     };
   });
 
@@ -430,3 +432,5 @@ glowToggle.addEventListener("change", draw);
 updateModeLabels();
 renderScore();
 resetRoundState();
+
+difficultySelect&&difficultySelect.addEventListener("change",()=>window.aiDifficulty=difficultySelect.value);
